@@ -1,7 +1,7 @@
 from . import RequestHandler
 
 
-class TypeCorrectorHandler(RequestHandler):
+class TypeCorrectorHandler():
     """
     The TypeCorrector class is meant to correct any inconsistencies in the types
     of objects provided as query parameters.
