@@ -38,7 +38,7 @@ class BasicRateLimiter(RateLimiter):
             else datetime.datetime(datetime.MINYEAR, 1, 1),
         )
 
-        if wait_until[0] is not None and wait_until[0] > datetime.datetime.now():
+        if wait_until[0] > datetime.datetime.now() and wait_until[0] is not None:
             to_wait = wait_until[0] - datetime.datetime.now()
 
             log.debug(
