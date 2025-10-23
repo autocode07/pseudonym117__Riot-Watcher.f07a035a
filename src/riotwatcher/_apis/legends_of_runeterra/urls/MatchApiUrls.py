@@ -7,5 +7,5 @@ class MatchEndpoint(LorEndpoint):
 
 
 class MatchApiUrls:
-    by_puuid = MatchEndpoint("/matches/by-puuid/{puuid}/ids")
-    by_id = MatchEndpoint("/matches/{match_id}")
+    by_puuid = MatchEndpoint('/matches/by-puuid/{puuid}/ids')
+    by_id = MatchEndpoint('/matches/{match_id}')

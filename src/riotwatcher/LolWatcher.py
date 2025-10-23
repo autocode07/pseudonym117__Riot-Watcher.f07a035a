@@ -110,7 +110,7 @@ class LolWatcher:
         return self._champion_mastery
 
     @property
-    def champion(self) -> ChampionApiV3:
+    def champion(self) ->ChampionApiV3:
         """
         Interface to the Champion Endpoint
 
