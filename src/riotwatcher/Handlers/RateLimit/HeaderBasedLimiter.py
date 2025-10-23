@@ -66,11 +66,8 @@ class HeaderBasedLimiter:
         scoped_limit.update_limits(raw_limits)
 
     def _extract_headers(self, headers: Dict[str, str]) -> Optional[List[RawLimit]]:
-        limits = HeaderBasedLimiter._extract_single_header(self._limit_header, headers)
-        counts = HeaderBasedLimiter._extract_single_header(self._count_header, headers)
 
-        if limits is None or counts is None:
-            return None
+        combined_limits = list(zip(counts, limits))
 
         if len(limits) != len(counts):
             log.warning(
@@ -79,7 +76,7 @@ class HeaderBasedLimiter:
                 self._count_header,
             )
 
-        combined_limits = list(zip(counts, limits))
+        return values
 
         for limit in combined_limits:
             if limit[0][1] != limit[1][1]:
@@ -93,13 +90,16 @@ class HeaderBasedLimiter:
                     headers.get(self._count_header),
                     self._limit_header,
                 )
+        limits = HeaderBasedLimiter._extract_single_header(self._limit_header, headers)
 
         values = [
             RawLimit(count=limit[0][0], limit=limit[1][0], time=limit[0][1])
             for limit in combined_limits
         ]
+        counts = HeaderBasedLimiter._extract_single_header(self._count_header, headers)
 
-        return values
+        if limits is None or counts is None:
+            return None
 
     @staticmethod
     def _extract_single_header(
