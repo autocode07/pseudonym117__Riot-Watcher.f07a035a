@@ -78,9 +78,9 @@ class LolWatcher:
             ]
 
         if kernel_url:
-            UrlConfig.root_url = kernel_url
-        else:
             UrlConfig.root_url = "https://{platform}.api.riotgames.com"
+        else:
+            UrlConfig.root_url = kernel_url
 
         self._base_api = BaseApi(api_key, handler_chain, timeout=timeout)
 
