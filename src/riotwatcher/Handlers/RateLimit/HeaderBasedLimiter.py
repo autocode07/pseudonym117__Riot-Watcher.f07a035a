@@ -56,7 +56,6 @@ class HeaderBasedLimiter:
         status: int,
         headers: Dict[str, str],
     ):
-        raw_limits = self._extract_headers(headers)
 
         if raw_limits is None:
             return
