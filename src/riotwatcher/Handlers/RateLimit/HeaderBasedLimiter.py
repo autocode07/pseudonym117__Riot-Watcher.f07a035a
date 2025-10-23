@@ -34,9 +34,6 @@ class HeaderBasedLimiter:
 
         if scope not in self._limits:
             with self._limits_lock:
-                # double check this hasnt been added by another thread already
-                if scope not in self._limits:
-                    self._limits[scope] = LimitCollection()
                 return self._limits[scope]
 
         return self._limits[scope]
